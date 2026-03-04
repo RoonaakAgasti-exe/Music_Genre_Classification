@@ -2,6 +2,8 @@
 
 AI-powered music genre classification system with deep learning features, ensemble methods, and a beautiful web interface.
 
+<img width="1013" height="809" alt="Screenshot 2026-03-04 221053" src="https://github.com/user-attachments/assets/290f5d2e-ebad-448c-af1c-f7041a5647e0" />
+
 ## 🚀 Quick Start
 
 ### 1. Install Dependencies
