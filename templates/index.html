@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Genre Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Music Genre Classification</h1>
+            <p class="subtitle">AI-Powered Audio Analysis</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">♫</div>
+                    <h2>Upload Audio File</h2>
+                    <p>Drag & drop or click to browse</p>
+                    <p class="supported-formats">Supports: WAV, MP3, FLAC, OGG (Max 50MB)</p>
+                    <input type="file" id="fileInput" accept=".wav,.mp3,.flac,.ogg" hidden>
+                </div>
+            </section>
+
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loader"></div>
+                <p>Analyzing audio...</p>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="result-card main-result">
+                    <div class="genre-display">
+                        <span class="genre-label">Predicted Genre</span>
+                        <span class="genre-value" id="predictedGenre">-</span>
+                    </div>
+                    <div class="confidence-meter">
+                        <div class="confidence-bar" id="confidenceBar"></div>
+                        <span class="confidence-value" id="confidenceValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="top-predictions">
+                    <h3>Top Predictions</h3>
+                    <div class="predictions-list" id="predictionsList"></div>
+                </div>
+            </section>
+
+            <section class="batch-section">
+                <h2>Batch Processing</h2>
+                <div class="batch-upload" id="batchDropZone">
+                    <div class="upload-icon">♫♫♫</div>
+                    <h3>Upload Multiple Files</h3>
+                    <p>Drag & drop multiple files or click to browse</p>
+                    <input type="file" id="batchFileInput" multiple accept=".wav,.mp3,.flac,.ogg" hidden>
+                </div>
+                <div class="batch-results" id="batchResults" style="display: none;"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Machine Learning & Deep Audio Feature Extraction</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

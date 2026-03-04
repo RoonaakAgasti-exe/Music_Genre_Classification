@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+models/*.pkl
+dataset.csv
+deep_features.npy
+uploads/*
+!uploads/.gitkeep
+test_audio/*
+data/
+.env
+.venv/
+*.egg-info/
+.DS_Store
+*.log
