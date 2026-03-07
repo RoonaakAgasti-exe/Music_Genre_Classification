@@ -2,11 +2,17 @@
 
 Aura is a state-of-the-art music genre classification system that leverages Deep Learning (CNN) and traditional signal processing to identify musical genres with high precision.
 
+<<<<<<< HEAD
 ## ✨ Features
 - **Advanced ML**: Utilizes CNNs on Mel Spectrograms for deep audio pattern recognition.
 - **Premium UI**: Modern, responsive glassmorphism interface with smooth animations.
 - **Live Visualizer**: Real-time waveform visualization during audio playback.
 - **Reorganized Core**: Clean, modular directory structure for easier development.
+=======
+<img width="1013" height="809" alt="Screenshot 2026-03-04 221053" src="https://github.com/user-attachments/assets/290f5d2e-ebad-448c-af1c-f7041a5647e0" />
+
+## 🚀 Quick Start
+>>>>>>> 8575434fd27a955d5c57e250f5542d8567a27306
 
 ## 🚀 Getting Started
 1. **Setup**: Install requirements: `pip install -r requirements.txt`.
