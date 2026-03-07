@@ -9,7 +9,9 @@ Aura is a state-of-the-art music genre classification system that leverages Deep
 - **Live Visualizer**: Real-time waveform visualization during audio playback.
 - **Reorganized Core**: Clean, modular directory structure for easier development.
 =======
-<img width="1013" height="809" alt="Screenshot 2026-03-04 221053" src="https://github.com/user-attachments/assets/290f5d2e-ebad-448c-af1c-f7041a5647e0" />
+
+<img width="696" height="427" alt="Screenshot 2026-03-07 184950" src="https://github.com/user-attachments/assets/3009cdbd-0566-4d81-8959-6ee2177c8f7c" />
+
 
 ## 🚀 Quick Start
 >>>>>>> 8575434fd27a955d5c57e250f5542d8567a27306
