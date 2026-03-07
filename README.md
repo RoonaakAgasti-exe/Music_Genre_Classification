@@ -1,24 +1,17 @@
-# Advanced Music Genre Classification
+# Aura: Advanced Music Genre Classification
 
-AI-powered music genre classification system with deep learning features, ensemble methods, and a beautiful web interface.
+Aura is a state-of-the-art music genre classification system that leverages Deep Learning (CNN) and traditional signal processing to identify musical genres with high precision.
 
-## 🚀 Quick Start
+## ✨ Features
+- **Advanced ML**: Utilizes CNNs on Mel Spectrograms for deep audio pattern recognition.
+- **Premium UI**: Modern, responsive glassmorphism interface with smooth animations.
+- **Live Visualizer**: Real-time waveform visualization during audio playback.
+- **Reorganized Core**: Clean, modular directory structure for easier development.
 
-### 1. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Train the Model
-```bash
-python train_model.py
-```
-
-### 3. Run Web App
-```bash
-python app.py
-```
-Then open http://localhost:5000
+## 🚀 Getting Started
+1. **Setup**: Install requirements: `pip install -r requirements.txt`.
+2. **Launch**: Run `python backend/app.py`.
+3. **Explore**: Visit `http://localhost:5000`.
 
 ---
 

@@ -82,16 +82,37 @@ def extract_features(signal, sr=Config.SAMPLING_RATE):
 
 def extract_deep_features(signal, sr):
     mel_spec = librosa.feature.melspectrogram(y=signal, sr=sr, n_mels=128)
-    mel_db = librosa.power_to_db(mel_spec)
+    mel_db = librosa.power_to_db(mel_spec, ref=np.max)
+    
+    # Normalize to 0-1
+    mel_db = (mel_db - mel_db.min()) / (mel_db.max() - mel_db.min() + 1e-6)
     
     delta = librosa.feature.delta(mel_db)
     delta2 = librosa.feature.delta(mel_db, order=2)
     
-    deep_features = {
+    return {
         'mel_spectrogram': mel_db,
         'delta': delta,
-        'delta2': delta2,
-        'shape': mel_db.shape
+        'delta2': delta2
     }
+
+
+def get_spectrogram_image(audio_path, duration=10, n_mels=128):
+    """Generates a Mel Spectrogram image (numpy array) for CNN input."""
+    signal, sr = librosa.load(audio_path, sr=Config.SAMPLING_RATE, duration=duration)
     
-    return deep_features
+    # Standardize length
+    target_length = sr * duration
+    if len(signal) < target_length:
+        signal = np.pad(signal, (0, target_length - len(signal)))
+    else:
+        signal = signal[:target_length]
+        
+    mel_spec = librosa.feature.melspectrogram(y=signal, sr=sr, n_mels=n_mels)
+    mel_db = librosa.power_to_db(mel_spec, ref=np.max)
+    
+    # Normalize to 0-255 for image-like representation
+    mel_db = (mel_db - mel_db.min()) / (mel_db.max() - mel_db.min() + 1e-6)
+    mel_db = (mel_db * 255).astype(np.uint8)
+    
+    return mel_db

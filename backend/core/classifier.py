@@ -2,8 +2,14 @@ import numpy as np
 import librosa
 import joblib
 from pathlib import Path
-from src.feature_extractor import extract_features
-from config import Config
+from core.feature_extractor import extract_features
+try:
+    from config import Config
+except ImportError:
+    import sys
+    import os
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+    from config import Config
 
 
 class MusicClassifier:

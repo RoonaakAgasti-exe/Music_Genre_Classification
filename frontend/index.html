@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Advanced Music Genre Analysis</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Aura</h1>
+            <p class="subtitle">AI-Powered Music Genre Classification</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">✨</div>
+                    <h2>Analyze your music</h2>
+                    <p>Drag and drop any audio file here</p>
+                    <p class="supported-formats" style="font-size: 0.8rem; margin-top: 0.5rem;">MP3, WAV, FLAC, OGG (Max 50MB)</p>
+                    <input type="file" id="fileInput" accept=".wav,.mp3,.flac,.ogg" hidden>
+                </div>
+            </section>
+
+            <div class="visualizer-container" id="visualizerContainer">
+                <canvas id="waveform"></canvas>
+            </div>
+
+            <section class="loading-section" id="loadingSection">
+                <div class="loader"></div>
+                <p style="margin-top: 1rem;">Decipering audio signatures...</p>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <div class="result-card">
+                    <div class="genre-info">
+                        <span class="genre-label">Primary Genre</span>
+                        <span class="genre-value" id="predictedGenre">Electronic</span>
+                    </div>
+                    <div class="confidence-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="circle-progress" id="confidenceBar" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <span class="confidence-text" id="confidenceValue">92%</span>
+                    </div>
+                </div>
+
+                <div class="top-predictions">
+                    <h3>Subconscious Probabilities</h3>
+                    <div id="predictionsList">
+                        <!-- Predictions will be injected here -->
+                    </div>
+                </div>
+                
+                <button id="resetBtn" style="margin-top: 2rem; background: none; border: 1px solid var(--glass-border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">Analyze Another</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Aura AI • Powered by Deep Extraction</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

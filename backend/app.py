@@ -3,11 +3,15 @@ from flask_cors import CORS
 import os
 from pathlib import Path
 from werkzeug.utils import secure_filename
-from src.classifier import MusicClassifier
+from core.classifier import MusicClassifier
+from core.cnn_classifier import CNNClassifier
 from config import Config
 import numpy as np
 
-app = Flask(__name__)
+app = Flask(__name__, 
+            static_folder='../frontend', 
+            static_url_path='',
+            template_folder='../frontend')
 CORS(app)
 
 app.config['UPLOAD_FOLDER'] = Config.UPLOAD_DIR
@@ -17,11 +21,13 @@ os.makedirs(Config.UPLOAD_DIR, exist_ok=True)
 os.makedirs(Config.MODELS_DIR, exist_ok=True)
 
 classifier = None
+cnn_classifier = None
 
 try:
     classifier = MusicClassifier()
+    cnn_classifier = CNNClassifier()
 except Exception as e:
-    print(f"Warning: Could not load model. Please train the model first. Error: {e}")
+    print(f"Warning: Could not load models. Error: {e}")
 
 
 def allowed_file(filename):
@@ -32,6 +38,11 @@ def allowed_file(filename):
 @app.route('/')
 def index():
     return render_template('index.html')
+
+
+@app.route('/<path:path>')
+def send_static(path):
+    return send_from_directory('../frontend', path)
 
 
 @app.route('/api/predict', methods=['POST'])
@@ -52,7 +63,12 @@ def predict():
     file.save(filepath)
     
     try:
-        result = classifier.predict(filepath)
+        # Prefer CNN if available, else fallback to traditional
+        try:
+            result = cnn_classifier.predict(filepath)
+        except Exception as e:
+            print(f"CNN failed, falling back: {e}")
+            result = classifier.predict(filepath)
         
         os.remove(filepath)
         
